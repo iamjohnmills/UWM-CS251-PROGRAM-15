@@ -4,7 +4,7 @@ A rational number fraction calculator in Java
 
 **Requirements**
 
-```sh
+```markdown
 # CompSci 251 / CompSt 750 Homework Assignment 15
 
 This is a homework assignment at University of Wisconsin-Milwaukee.
