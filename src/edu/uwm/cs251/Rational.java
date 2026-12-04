@@ -37,8 +37,16 @@ public final class Rational implements Comparable<Rational> {
    * @return GCD of the two arguments
    */
   public static long gcd(long a, long b) {
-
-    return 0; // TODO
+    if(a == 0 && b == 0) return 0;
+    long max = Math.max(a, b);
+    long min = Math.min(a, b);
+    long r;
+    while(min != 0) {
+      r = max % min;
+      max = min;
+      min = r;
+    }
+    return Math.abs(max);
   }
 
   /**
@@ -54,10 +62,42 @@ public final class Rational implements Comparable<Rational> {
     this((long)m, (long)n); // let the private constructor handle all the work.
   }
 
-  // Internal constructor so that intermediate computatiosn can get bigger than
+  // Internal constructor so that intermediate computation can get bigger than
   // the size of an int.
   private Rational (long m, long n) {
     // TODO: Error checks and canonicalization (n cannot be negative and m,n must be in lowest terms)
+    try {
+      // 1. CHECK FOR ZERO DENOMINATOR (Error check)
+      //   IF n == 0 THEN
+      //       THROW ArithmeticException (or IllegalArgumentException, e.g., "Denominator cannot be zero")
+      // if(n == 0) throw new ArithmeticException("Denominator cannot be zero");
+
+      // 2. NORMALIZE THE SIGN (n cannot be negative)
+      //   IF n < 0 THEN
+      //       m = -m
+      //       n = -n
+      // m = Math.abs(m);
+      // n = Math.abs(n);
+
+      // 3. HANDLE ZERO NUMERATOR (Canonical representation of 0 is 0/1)
+      //   IF m == 0 THEN
+      //       n = 1
+      //       // (Skip step 4, or let GCD handle it if your GCD returns |n|)
+      // if(m == 0) n = 1;
+
+      // 4. REDUCE TO LOWEST TERMS (Canonicalization)
+      //   // Use Euclidean algorithm on positive magnitudes of m and n
+      //   divisor = gcd(abs(m), n)
+      //   m = m / divisor
+      //   n = n / divisor
+      // divisor = gcd(m, n);
+      // m = m / divisor
+      // n = n / divisor
+    } catch (ArithmeticException e) {
+      System.out.println("Error: " + e.getMessage());
+    } catch (Exception e) {
+      System.out.println("Error: " + e.getMessage());
+    }
     // Leave these last lines in place:
     num = Math.toIntExact(m); // will throw ArithmeticException if out of range
     den = Math.toIntExact(n);
