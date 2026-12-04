@@ -8,11 +8,16 @@ package edu.uwm.cs251;
  */
 public final class Rational implements Comparable<Rational> {
 
-  private final int den, num;
+  public static final Rational ZERO = new Rational(0,1);
+  public static final Rational ONE = new Rational(1,1);
+  public static final Rational TWO = new Rational(2,1);
+  public static final Rational HALF = new Rational(1,2);
+
   // Data Structure invariant:
   // den must be positive and if num is zero, must be 1.
   // If num is not zero than the gcd of the two
   // must be one.
+  private final int den, num;
 
   /**
    * Create the rational number n/1.
@@ -50,6 +55,17 @@ public final class Rational implements Comparable<Rational> {
   }
 
   /**
+   * Convert this rational to its closest double approximation.
+   * @return the closest double approximation
+   */
+  public double asDouble() { // TODO
+    // 1. CAST AND DIVIDE
+    //   Cast at least one operand to double so Java performs floating-point division instead of truncating integer division
+    //   RETURN (double) num / den
+    return 0.0;
+  }
+
+  /**
    * Create the representation of m/n as a rational number.
    * @param m numerator
    * @param n denominator, must not be zero
@@ -62,10 +78,12 @@ public final class Rational implements Comparable<Rational> {
     this((long)m, (long)n); // let the private constructor handle all the work.
   }
 
+  /** TODO:
+   * Write this documentation comment */
   // Internal constructor so that intermediate computation can get bigger than
   // the size of an int.
-  private Rational (long m, long n) {
-    // TODO: Error checks and canonicalization (n cannot be negative and m,n must be in lowest terms)
+  private Rational (long m, long n) { // TODO
+    // Error checks and canonicalization (n cannot be negative and m,n must be in lowest terms)
     try {
       // 1. CHECK FOR ZERO DENOMINATOR (Error check)
       //   IF n == 0 THEN
@@ -103,16 +121,6 @@ public final class Rational implements Comparable<Rational> {
     den = Math.toIntExact(n);
   }
 
-  public static final Rational ZERO = new Rational(0,1);
-  public static final Rational ONE = new Rational(1,1);; // TODO
-  public static final Rational TWO = new Rational(2,1);; // TODO
-  public static final Rational HALF = new Rational(1,2);; // TODO;
-
-  @Override
-  public String toString() {
-    return num + "/" + den;
-  }
-
   /**
    * Return the rational with the given output.
    * This method should accept strings of the form m/n
@@ -128,19 +136,59 @@ public final class Rational implements Comparable<Rational> {
   }
 
   /**
-   * Convert this rational to its closest double approximation.
-   * @return the closest double approximation
+   * Return the sum of this rational and the argument.
+   * @param r rational to add, must not be null
+   * @return rational that is the number of this and r.
+   * @exception ArithmeticException if the resulting rational cannot be
+   * represented as m/n where both m and n are ints and n is positive.
    */
-  public double asDouble() {
-    // 1. CAST AND DIVIDE
-    //   Cast at least one operand to double so Java performs floating-point division instead of truncating integer division
-    //   RETURN (double) num / den
-    return 0.0; // TODO
+  public Rational add(Rational r) { // TODO
+    // 1. COMPUTE NUMERATOR AND DENOMINATOR AS LONG
+    //    m = (long) this.num * r.den + (long) r.num * this.den
+    //    n = (long) this.den * r.den
+
+    // 2. CONSTRUCT AND RETURN CANONICAL RATIONAL
+    //    RETURN new Rational(m, n)
+    return null;
+  }
+
+  /** TODO
+   * Write this documentation comment
+   * */
+  public Rational neg() { // TODO
+    // 1. NEGATE NUMERATOR AS LONG
+    //   // Casting to long prevents overflow if this.num == Integer.MIN_VALUE
+    //   m = -(long) this.num
+
+    // 2. CONSTRUCT AND RETURN CANONICAL RATIONAL
+    //   RETURN new Rational(m, this.den)
+    return null;
+  }
+
+  /** TODO:
+   * Write this documentation comment */
+  public Rational mul(Rational r) { // TODO
+    // 1. MULTIPLY NUMERATORS AND DENOMINATORS AS LONG
+    //    m = (long) this.num * r.num
+    //    n = (long) this.den * r.den
+
+    // 2. CONSTRUCT AND RETURN CANONICAL RATIONAL
+    //    RETURN new Rational(m, n)
+    return null;
+  }
+
+  /** TODO:
+   * Write this documentation comment */
+  public Rational inv() { // TODO
+    // 1. SWAP NUMERATOR AND DENOMINATOR
+    //    // If this.num is 0, the constructor's n == 0 check will throw ArithmeticException
+    //    // If this.num is negative, the constructor will normalize the sign automatically
+    //    RETURN new Rational(this.den, this.num)
+    return null;
   }
 
   @Override
-  public boolean equals(Object x) {
-    // TODO
+  public boolean equals(Object x) { // TODO
     // 1. CHECK REFERENCE IDENTITY (Fast path)
     //   IF this == x THEN
     //       RETURN true
@@ -157,12 +205,7 @@ public final class Rational implements Comparable<Rational> {
   }
 
   @Override
-  public int hashCode() {
-    return Double.hashCode(asDouble());
-  }
-
-  @Override
-  public int compareTo(Rational r) {
+  public int compareTo(Rational r) { // TODO
     // 1. CROSS-MULTIPLY USING 64-BIT LONG ARITHMETIC
     //   // Since both denominators (this.den and r.den) are strictly positive,
     //   // multiplying both sides by (this.den * r.den) preserves the inequality direction.
@@ -171,55 +214,17 @@ public final class Rational implements Comparable<Rational> {
 
     // 2. COMPARE AND RETURN (-1, 0, OR 1)
     //   RETURN Long.compare(left, right)
-
-    return 0; // TODO
+    return 0;
   }
 
-  /**
-   * Return the sum of this rational and the argument.
-   * @param r rational to add, must not be null
-   * @return rational that is the number of this and r.
-   * @exception ArithmeticException if the resulting rational cannot be
-   * represented as m/n where both m and n are ints and n is positive.
-   */
-  public Rational add(Rational r) {
-    // 1. COMPUTE NUMERATOR AND DENOMINATOR AS LONG
-    //    m = (long) this.num * r.den + (long) r.num * this.den
-    //    n = (long) this.den * r.den
-
-    // 2. CONSTRUCT AND RETURN CANONICAL RATIONAL
-    //    RETURN new Rational(m, n)
-    return null; // TODO
+  @Override
+  public int hashCode() {
+    return Double.hashCode(asDouble());
   }
 
-  /** TODO: Write this documentation comment */
-  public Rational neg() {
-    // 1. NEGATE NUMERATOR AS LONG
-    //   // Casting to long prevents overflow if this.num == Integer.MIN_VALUE
-    //   m = -(long) this.num
-
-    // 2. CONSTRUCT AND RETURN CANONICAL RATIONAL
-    //   RETURN new Rational(m, this.den)
-    return null; // TODO
+  @Override
+  public String toString() {
+    return num + "/" + den;
   }
 
-  /** TODO: Write this documentation comment */
-  public Rational mul(Rational r) {
-    // 1. MULTIPLY NUMERATORS AND DENOMINATORS AS LONG
-    //    m = (long) this.num * r.num
-    //    n = (long) this.den * r.den
-
-    // 2. CONSTRUCT AND RETURN CANONICAL RATIONAL
-    //    RETURN new Rational(m, n)
-    return null; // TODO
-  }
-
-  /** TODO: Write this documentation comment */
-  public Rational inv() {
-    // 1. SWAP NUMERATOR AND DENOMINATOR
-    //    // If this.num is 0, the constructor's n == 0 check will throw ArithmeticException
-    //    // If this.num is negative, the constructor will normalize the sign automatically
-    //    RETURN new Rational(this.den, this.num)
-    return null; // TODO
-  }
 }
