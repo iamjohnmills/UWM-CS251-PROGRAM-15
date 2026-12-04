@@ -2,9 +2,12 @@
 
 A rational number fraction calculator in Java
 
----
+**Requirements**
 
-CompSci 251 / CompSt 750 Homework Assignment 15: This is a homework assignment at University of Wisconsin-Milwaukee.
+```sh
+# CompSci 251 / CompSt 750 Homework Assignment 15
+
+This is a homework assignment at University of Wisconsin-Milwaukee.
 
 ## Contents
 
@@ -26,4 +29,5 @@ We recommend that you push to github frequently
 as a backup.  But submission for this assignment is using Canvas
 as for all other homework assignments: copy the entire contents
 of the `Rational.java` file and paste into Canvas.
+```
 
