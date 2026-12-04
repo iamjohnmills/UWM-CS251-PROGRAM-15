@@ -1,6 +1,10 @@
-# UWM COMPSCI 251 PROGRAM 15
+# A rational number fraction calculator in Java
 
-A rational number fraction calculator in Java
+AUTHOR: John Mills\
+COURSE: COMPSCI 251, FALL 2026\
+NAME: Program 15\
+DUE: TUE-DEC-15\
+DESCRIPTION: A rational number fraction calculator in Java
 
 **Requirements**
 
