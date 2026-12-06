@@ -140,20 +140,12 @@ public final class Rational implements Comparable<Rational> {
    * @exception ArithmeticException if the rational number cannot be represented.
    */
   public static Rational fromString(String s) {
-    try {
-      if(!s.contains("/")) throw new IllegalArgumentException("Number is not a fraction.");
-      String[] parts = s.split("/");
-      if(parts.length == 1) throw new NumberFormatException("Number is not valid format.");
-      return new Rational(Integer.parseInt(parts[0]), Integer.parseInt(parts[1]));
-    } catch (NumberFormatException e) {
-      return new Rational(0);
-    } catch (ArithmeticException e) { // ??? Where
-      return new Rational(0);
-    } catch (IllegalArgumentException e) {
-      return new Rational(0);
-    } catch (Exception e) {
-      return new Rational(0);
-    }
+    if(!s.contains("/")) throw new IllegalArgumentException("Number is not a fraction.");
+    String[] parts = s.split("/");
+    if(parts.length == 1) throw new NumberFormatException("Number is not valid format.");
+    int m = Integer.parseInt(parts[0]), n = Integer.parseInt(parts[1]);
+    if(n == 0 || (m > 0 && n == Integer.MIN_VALUE)) throw new ArithmeticException("A rational number cannot be represented.");
+    return new Rational(m, n);
   }
 
   /**
