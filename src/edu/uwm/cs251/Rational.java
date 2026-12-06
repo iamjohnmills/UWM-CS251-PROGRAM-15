@@ -75,6 +75,7 @@ public final class Rational implements Comparable<Rational> {
         //   divisor = gcd(abs(m), n)
         //   m = m / divisor
         //   n = n / divisor
+        // TODO: determine what sign and where to place
         long divisor = gcd(m_abs, n_abs);
         boolean ltz = (m != Integer.MIN_VALUE && n != Integer.MIN_VALUE) && (m < 0 || n < 0);
         m = (int) (m_abs / divisor * (ltz ? -1 : 1) );
@@ -158,10 +159,12 @@ public final class Rational implements Comparable<Rational> {
     // 1. COMPUTE NUMERATOR AND DENOMINATOR AS LONG
     //    m = (long) this.num * r.den + (long) r.num * this.den
     //    n = (long) this.den * r.den
+    long m = (long) this.num * r.den + (long) r.num * this.den;
+    long n = (long) this.den * r.den;
 
     // 2. CONSTRUCT AND RETURN CANONICAL RATIONAL
     //    RETURN new Rational(m, n)
-    return null;
+    return new Rational(m,n);
   }
 
   /** TODO
@@ -171,10 +174,11 @@ public final class Rational implements Comparable<Rational> {
     // 1. NEGATE NUMERATOR AS LONG
     //   // Casting to long prevents overflow if this.num == Integer.MIN_VALUE
     //   m = -(long) this.num
+    long m = -(long) this.num;
 
     // 2. CONSTRUCT AND RETURN CANONICAL RATIONAL
     //   RETURN new Rational(m, this.den)
-    return null;
+    return new Rational(m, this.den);
   }
 
   /** TODO:
@@ -183,20 +187,22 @@ public final class Rational implements Comparable<Rational> {
     // 1. MULTIPLY NUMERATORS AND DENOMINATORS AS LONG
     //    m = (long) this.num * r.num
     //    n = (long) this.den * r.den
+    long m = (long) this.num * r.num;
+    long n = (long) this.den * r.den;
 
     // 2. CONSTRUCT AND RETURN CANONICAL RATIONAL
     //    RETURN new Rational(m, n)
-    return null;
+    return new Rational(m,n);
   }
 
   /** TODO:
    * Write this documentation comment */
-  public Rational inv() { // TODO
+  public Rational inv() {
     // 1. SWAP NUMERATOR AND DENOMINATOR
-    //    // If this.num is 0, the constructor's n == 0 check will throw ArithmeticException
-    //    // If this.num is negative, the constructor will normalize the sign automatically
+    // If this.num is 0, the constructor's n == 0 check will throw ArithmeticException
+    // If this.num is negative, the constructor will normalize the sign automatically
     //    RETURN new Rational(this.den, this.num)
-    return null;
+    return new Rational(this.den,this.num);
   }
 
   @Override
@@ -220,16 +226,16 @@ public final class Rational implements Comparable<Rational> {
   }
 
   @Override
-  public int compareTo(Rational r) { // TODO
+  public int compareTo(Rational r) { // TODO: Not sure what this does
     // 1. CROSS-MULTIPLY USING 64-BIT LONG ARITHMETIC
-    //   // Since both denominators (this.den and r.den) are strictly positive,
-    //   // multiplying both sides by (this.den * r.den) preserves the inequality direction.
-    //   left  = (long) this.num * r.den
-    //   right = (long) r.num * this.den
+    // Since both denominators (this.den and r.den) are strictly positive,
+    // multiplying both sides by (this.den * r.den) preserves the inequality direction.
+    long left  = (long) this.num * r.den;
+    long right = (long) r.num * this.den;
 
     // 2. COMPARE AND RETURN (-1, 0, OR 1)
     //   RETURN Long.compare(left, right)
-    return 0;
+    return Long.compare(left, right);
   }
 
   @Override
