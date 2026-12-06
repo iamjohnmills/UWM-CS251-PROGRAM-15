@@ -58,10 +58,12 @@ public final class Rational implements Comparable<Rational> {
       //   IF n < 0 THEN
       //       m = -m
       //       n = -n
-      m = Math.abs(m);
-      n = Math.abs(n);
+      long m_abs = Math.abs(m);
+      long n_abs = Math.abs(n);
+      // m = Math.abs(m);
+      // n = Math.abs(n);
 
-      if(m == 0) {
+      if(m_abs == 0) {
         // 3. HANDLE ZERO NUMERATOR (Canonical representation of 0 is 0/1)
         //   IF m == 0 THEN
         //       n = 1
@@ -73,9 +75,11 @@ public final class Rational implements Comparable<Rational> {
         //   divisor = gcd(abs(m), n)
         //   m = m / divisor
         //   n = n / divisor
-        long divisor = gcd(m, n);
-        m = (int) (m / divisor);
-        n = (int) (n / divisor);
+        long divisor = gcd(m_abs, n_abs);
+        boolean ltz = (m != Integer.MIN_VALUE && n != Integer.MIN_VALUE) && (m < 0 || n < 0);
+        m = (int) (m_abs / divisor * (ltz ? -1 : 1) );
+        n = (int) (n_abs / divisor);
+
       }
 
     } catch (ArithmeticException e) {
