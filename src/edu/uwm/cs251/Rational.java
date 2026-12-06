@@ -118,18 +118,6 @@ public final class Rational implements Comparable<Rational> {
   }
 
   /**
-   * Convert this rational to its closest double approximation.
-   * @return the closest double approximation
-   */
-  public double asDouble() { // TODO
-    // 1. CAST AND DIVIDE
-    //   Cast at least one operand to double so Java performs floating-point division instead of truncating integer division
-    //   RETURN (double) num / den
-
-    return 0.0;
-  }
-
-  /**
    * Return the rational with the given output.
    * This method should accept strings of the form m/n
    * so that <code>r.equals(fromString(r.toString())</code> returns true
@@ -146,6 +134,17 @@ public final class Rational implements Comparable<Rational> {
     int m = Integer.parseInt(parts[0]), n = Integer.parseInt(parts[1]);
     if(n == 0 || (m > 0 && n == Integer.MIN_VALUE)) throw new ArithmeticException("A rational number cannot be represented.");
     return new Rational(m, n);
+  }
+
+  /**
+   * Convert this rational to its closest double approximation.
+   * @return the closest double approximation
+   */
+  public double asDouble() {
+    // 1. CAST AND DIVIDE
+    //   Cast at least one operand to double so Java performs floating-point division instead of truncating integer division
+    //   RETURN (double) num / den
+    return (double) this.num / this.den;
   }
 
   /**
