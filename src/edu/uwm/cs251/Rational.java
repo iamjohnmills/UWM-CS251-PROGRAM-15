@@ -79,7 +79,6 @@ public final class Rational implements Comparable<Rational> {
         boolean ltz = (m != Integer.MIN_VALUE && n != Integer.MIN_VALUE) && (m < 0 || n < 0);
         m = (int) (m_abs / divisor * (ltz ? -1 : 1) );
         n = (int) (n_abs / divisor);
-
       }
 
     } catch (ArithmeticException e) {
@@ -126,6 +125,7 @@ public final class Rational implements Comparable<Rational> {
     // 1. CAST AND DIVIDE
     //   Cast at least one operand to double so Java performs floating-point division instead of truncating integer division
     //   RETURN (double) num / den
+
     return 0.0;
   }
 
@@ -140,7 +140,20 @@ public final class Rational implements Comparable<Rational> {
    * @exception ArithmeticException if the rational number cannot be represented.
    */
   public static Rational fromString(String s) {
-    return null;
+    try {
+      String[] parts = s.split("/");
+      if(!s.contains("/")) throw new IllegalArgumentException("Number is not a fraction.");
+      else if(parts.length == 1) throw new NumberFormatException("Number is not valid format.");
+      return new Rational(Integer.parseInt(parts[0]), Integer.parseInt(parts[1]));
+    } catch (NumberFormatException e) {
+      return new Rational(0);
+    } catch (ArithmeticException e) { // ??? Where to?
+      return new Rational(0);
+    } catch (IllegalArgumentException e) {
+      return new Rational(0);
+    } catch (Exception e) {
+      return new Rational(0);
+    }
   }
 
   /**
