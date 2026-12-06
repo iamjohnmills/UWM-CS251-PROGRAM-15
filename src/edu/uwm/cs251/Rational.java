@@ -1,5 +1,7 @@
 package edu.uwm.cs251;
 
+import static org.junit.Assert.assertEquals;
+
 /**
  * An immutable class representing rational numbers.
  * It can only represent rationals in which both the
@@ -75,11 +77,32 @@ public final class Rational implements Comparable<Rational> {
         //   divisor = gcd(abs(m), n)
         //   m = m / divisor
         //   n = n / divisor
+
         // TODO: determine what sign and where to place
         long divisor = gcd(m_abs, n_abs);
-        boolean ltz = (m != Integer.MIN_VALUE && n != Integer.MIN_VALUE) && (m < 0 || n < 0);
-        m = (int) (m_abs / divisor * (ltz ? -1 : 1) );
-        n = (int) (n_abs / divisor);
+
+        m = (int) (m / divisor);
+        n = (int) (n / divisor);
+
+        boolean m_not_min = m != Integer.MIN_VALUE;
+        boolean n_not_min = n != Integer.MIN_VALUE;
+
+        if(n_not_min && m_not_min && m > 0 && n < 0){
+          m = m * -1;
+          n = n * -1;
+        } else if(n_not_min && m_not_min && m < 0 && n < 0){
+          m = m * -1;
+          n = n * -1;
+        }
+
+        // boolean negate_signs = n_not_min && m_not_min && m < 0 && n < 0;
+
+        // r = new Rational(1,-1);
+        // assertEquals("-1/1", r.toString());
+
+        // m = (int) (m_abs / divisor) * (invert_signs ? -1 : 1);
+        // n = (int) (n_abs / divisor) * (invert_signs ? -1 : 1);
+
       }
 
     } catch (ArithmeticException e) {
@@ -221,7 +244,7 @@ public final class Rational implements Comparable<Rational> {
     //   other = (Rational) x
     //   RETURN this.num == other.num AND this.den == other.den
     Rational rx = (Rational) x;
-    System.out.println(this.num + " " + rx.num + " " + this.den + " " + rx.den);
+    // System.out.println(this.num + " " + rx.num + " " + this.den + " " + rx.den);
     return this.num == rx.num && this.den == rx.den;
   }
 
