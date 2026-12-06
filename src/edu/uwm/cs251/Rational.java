@@ -141,13 +141,13 @@ public final class Rational implements Comparable<Rational> {
    */
   public static Rational fromString(String s) {
     try {
-      String[] parts = s.split("/");
       if(!s.contains("/")) throw new IllegalArgumentException("Number is not a fraction.");
-      else if(parts.length == 1) throw new NumberFormatException("Number is not valid format.");
+      String[] parts = s.split("/");
+      if(parts.length == 1) throw new NumberFormatException("Number is not valid format.");
       return new Rational(Integer.parseInt(parts[0]), Integer.parseInt(parts[1]));
     } catch (NumberFormatException e) {
       return new Rational(0);
-    } catch (ArithmeticException e) { // ??? Where to?
+    } catch (ArithmeticException e) { // ??? Where
       return new Rational(0);
     } catch (IllegalArgumentException e) {
       return new Rational(0);
