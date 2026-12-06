@@ -24,8 +24,68 @@ public final class Rational implements Comparable<Rational> {
    * @param n integer value
    */
   public Rational(int n) {
-    num = n;
-    den = 1;
+    this.num = n;
+    this.den = 1;
+  }
+
+  /**
+   * Create the representation of m/n as a rational number.
+   * @param m numerator
+   * @param n denominator, must not be zero
+   * @exception ArithmeticException if m/n cannot be represented as a ration of two ints,
+   * where the denominator is positive.  For example, if n is zero, or if m is 1, and
+   * n is Integer.MIN_VALUE.
+   *
+   */
+  public Rational(int m, int n) {
+    this((long)m, (long)n); // let the private constructor handle all the work.
+  }
+
+  /** TODO:
+   * Write this documentation comment */
+  // Internal constructor so that intermediate computation can get bigger than
+  // the size of an int.
+  private Rational (long m, long n) { // TODO
+    // Error checks and canonicalization (n cannot be negative and m,n must be in lowest terms)
+    try {
+
+      // 1. CHECK FOR ZERO DENOMINATOR (Error check)
+      //   IF n == 0 THEN
+      //       THROW ArithmeticException (or IllegalArgumentException, e.g., "Denominator cannot be zero")
+      if(n == 0) throw new ArithmeticException("Denominator cannot be zero");
+
+      // 2. NORMALIZE THE SIGN (n cannot be negative)
+      //   IF n < 0 THEN
+      //       m = -m
+      //       n = -n
+      m = Math.abs(m);
+      n = Math.abs(n);
+
+      if(m == 0) {
+        // 3. HANDLE ZERO NUMERATOR (Canonical representation of 0 is 0/1)
+        //   IF m == 0 THEN
+        //       n = 1
+        //       // (Skip step 4, or let GCD handle it if your GCD returns |n|)
+        n = 1;
+      } else {
+        // 4. REDUCE TO LOWEST TERMS (Canonicalization)
+        //   // Use Euclidean algorithm on positive magnitudes of m and n
+        //   divisor = gcd(abs(m), n)
+        //   m = m / divisor
+        //   n = n / divisor
+        long divisor = gcd(m, n);
+        m = (int) (m / divisor);
+        n = (int) (n / divisor);
+      }
+
+    } catch (ArithmeticException e) {
+      System.out.println("Error: " + e.getMessage());
+    } catch (Exception e) {
+      System.out.println("Error: " + e.getMessage());
+    }
+    // Leave these last lines in place:
+    num = Math.toIntExact(m); // will throw ArithmeticException if out of range
+    den = Math.toIntExact(n);
   }
 
   /**
@@ -63,62 +123,6 @@ public final class Rational implements Comparable<Rational> {
     //   Cast at least one operand to double so Java performs floating-point division instead of truncating integer division
     //   RETURN (double) num / den
     return 0.0;
-  }
-
-  /**
-   * Create the representation of m/n as a rational number.
-   * @param m numerator
-   * @param n denominator, must not be zero
-   * @exception ArithmeticException if m/n cannot be represented as a ration of two ints,
-   * where the denominator is positive.  For example, if n is zero, or if m is 1, and
-   * n is Integer.MIN_VALUE.
-   *
-   */
-  public Rational(int m, int n) {
-    this((long)m, (long)n); // let the private constructor handle all the work.
-  }
-
-  /** TODO:
-   * Write this documentation comment */
-  // Internal constructor so that intermediate computation can get bigger than
-  // the size of an int.
-  private Rational (long m, long n) { // TODO
-    // Error checks and canonicalization (n cannot be negative and m,n must be in lowest terms)
-    try {
-      // 1. CHECK FOR ZERO DENOMINATOR (Error check)
-      //   IF n == 0 THEN
-      //       THROW ArithmeticException (or IllegalArgumentException, e.g., "Denominator cannot be zero")
-      // if(n == 0) throw new ArithmeticException("Denominator cannot be zero");
-
-      // 2. NORMALIZE THE SIGN (n cannot be negative)
-      //   IF n < 0 THEN
-      //       m = -m
-      //       n = -n
-      // m = Math.abs(m);
-      // n = Math.abs(n);
-
-      // 3. HANDLE ZERO NUMERATOR (Canonical representation of 0 is 0/1)
-      //   IF m == 0 THEN
-      //       n = 1
-      //       // (Skip step 4, or let GCD handle it if your GCD returns |n|)
-      // if(m == 0) n = 1;
-
-      // 4. REDUCE TO LOWEST TERMS (Canonicalization)
-      //   // Use Euclidean algorithm on positive magnitudes of m and n
-      //   divisor = gcd(abs(m), n)
-      //   m = m / divisor
-      //   n = n / divisor
-      // divisor = gcd(m, n);
-      // m = m / divisor
-      // n = n / divisor
-    } catch (ArithmeticException e) {
-      System.out.println("Error: " + e.getMessage());
-    } catch (Exception e) {
-      System.out.println("Error: " + e.getMessage());
-    }
-    // Leave these last lines in place:
-    num = Math.toIntExact(m); // will throw ArithmeticException if out of range
-    den = Math.toIntExact(n);
   }
 
   /**
