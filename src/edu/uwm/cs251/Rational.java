@@ -1,7 +1,5 @@
 package edu.uwm.cs251;
 
-import static org.junit.Assert.assertEquals;
-
 /**
  * An immutable class representing rational numbers.
  * It can only represent rationals in which both the
@@ -26,8 +24,9 @@ public final class Rational implements Comparable<Rational> {
    * @param n integer value
    */
   public Rational(int n) {
-    this.num = n;
-    this.den = 1;
+    // this.num = n;
+    // this.den = 1;
+    this(n,1);
   }
 
   /**
@@ -54,7 +53,12 @@ public final class Rational implements Comparable<Rational> {
       // 1. CHECK FOR ZERO DENOMINATOR (Error check)
       //   IF n == 0 THEN
       //       THROW ArithmeticException (or IllegalArgumentException, e.g., "Denominator cannot be zero")
+      // if( (int) m <= Integer.MIN_VALUE  || (int) n <= Integer.MIN_VALUE ) throw new ArithmeticException("Rational overflow");
+
+      if ((int) m > Integer.MAX_VALUE || (int) n > Integer.MAX_VALUE) throw new ArithmeticException("Rational overflow");
+
       if(n == 0) throw new ArithmeticException("Denominator cannot be zero");
+
 
       // 2. NORMALIZE THE SIGN (n cannot be negative)
       //   IF n < 0 THEN
@@ -87,13 +91,16 @@ public final class Rational implements Comparable<Rational> {
         boolean m_not_min = m != Integer.MIN_VALUE;
         boolean n_not_min = n != Integer.MIN_VALUE;
 
-        if(n_not_min && m_not_min && m > 0 && n < 0){
+        if(m_not_min && n_not_min && m > 0 && n < 0){
           m = m * -1;
           n = n * -1;
-        } else if(n_not_min && m_not_min && m < 0 && n < 0){
+        } else if(m_not_min && n_not_min && m < 0 && n < 0){
           m = m * -1;
           n = n * -1;
         }
+
+        // if(n == Integer.MIN_VALUE) throw new ArithmeticException("Denominator cannot be zero");
+
 
         // boolean negate_signs = n_not_min && m_not_min && m < 0 && n < 0;
 
@@ -182,12 +189,36 @@ public final class Rational implements Comparable<Rational> {
     // 1. COMPUTE NUMERATOR AND DENOMINATOR AS LONG
     //    m = (long) this.num * r.den + (long) r.num * this.den
     //    n = (long) this.den * r.den
+    // if (this.num >= Integer.MAX_VALUE || this.den >= Integer.MAX_VALUE) {
+    //   throw new ArithmeticException("Rational overflow during addition");
+    // }
+
+    // if( (long) this.num * r.den > Integer.MAX_VALUE )
+    //   throw new ArithmeticException("Rational overflow during addition");
     long m = (long) this.num * r.den + (long) r.num * this.den;
     long n = (long) this.den * r.den;
 
+    // 2. You pass those exact m and n variables into gcd() to get the divisor:
+    long divisor = gcd(Math.abs(m), Math.abs(n));
+
+    // 3. You divide m and n by that divisor to reduce them:
+    m /= divisor;
+    n /= divisor;
+
+    // if (this.num > Integer.MAX_VALUE || this.num < Integer.MIN_VALUE ||
+    //     this.den > Integer.MAX_VALUE || this.den < Integer.MIN_VALUE) {
+    //     throw new ArithmeticException("Rational overflow during addition");
+    // }
+
+    // boolean overflow = m > Integer.MAX_VALUE || n > Integer.MAX_VALUE;
+    // if (overflow) {
+    //   throw new ArithmeticException("Rational overflow during addition");
+    // }
+
     // 2. CONSTRUCT AND RETURN CANONICAL RATIONAL
     //    RETURN new Rational(m, n)
-    return new Rational(m,n);
+    // 4. Now you can safely return the reduced Rational (or check Math.toIntExact):
+    return new Rational(Math.toIntExact(m), Math.toIntExact(n));
   }
 
   /** TODO
