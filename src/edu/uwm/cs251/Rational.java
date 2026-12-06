@@ -204,16 +204,19 @@ public final class Rational implements Comparable<Rational> {
     // 1. CHECK REFERENCE IDENTITY (Fast path)
     //   IF this == x THEN
     //       RETURN true
-
+    if(this == x) return true;
     // 2. CHECK TYPE AND NULL
     //   // instanceof returns false if x is null or not a Rational
     //   IF NOT (x instanceof Rational) THEN
     //       RETURN false
+    if(x == null || !(x instanceof Rational)) return false;
 
     // 3. CAST AND COMPARE FIELDS
     //   other = (Rational) x
     //   RETURN this.num == other.num AND this.den == other.den
-    return false;
+    Rational rx = (Rational) x;
+    System.out.println(this.num + " " + rx.num + " " + this.den + " " + rx.den);
+    return this.num == rx.num && this.den == rx.den;
   }
 
   @Override
