@@ -35,20 +35,20 @@ public final class Rational implements Comparable<Rational> {
    * @exception ArithmeticException if m/n cannot be represented as a ration of two ints,
    * where the denominator is positive.  For example, if n is zero, or if m is 1, and
    * n is Integer.MIN_VALUE.
-   *
    */
   public Rational(int m, int n) {
     this((long)m, (long)n); // let the private constructor handle all the work.
   }
 
-  /** TODO:
-   * Write this documentation comment */
-  // Internal constructor so that intermediate computation can get bigger than
-  // the size of an int.
-  private Rational (long m, long n) { // TODO
-    // Error checks and canonicalization (n cannot be negative and m,n must be in lowest terms)
+  /**
+   * Internal constructor so that intermediate computation can get bigger than
+   * the size of an int.
+   * @param m numerator
+   * @param n denominator, must not be zero
+   * @exception ArithmeticException if m/n cannot be represented as a ration of two ints,
+   */
+  private Rational (long m, long n) {
     try {
-
       // 1. CHECK FOR ZERO DENOMINATOR (Error check)
       //   IF n == 0 THEN
       //       THROW ArithmeticException (or IllegalArgumentException, e.g., "Denominator cannot be zero")
@@ -106,7 +106,7 @@ public final class Rational implements Comparable<Rational> {
     long max = Math.max(a, b);
     long min = Math.min(a, b);
     long r;
-    while(min != 0) {
+    while(min != 0) { // Euclidean algorithm
       r = max % min;
       max = min;
       min = r;
