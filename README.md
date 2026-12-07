@@ -85,8 +85,8 @@ It can be hard to determine whether an operation can succeed without trying to d
 The result herecan be represented with the Rational class as the numerator and demoninator are within the range of Java ints. As a simpler example of the way that addition can lead to simplification, consider:
 
 ```sh
-5     7      1
---  + --  =
+5     7
+--  + --  =  1
 12    12
 ```
 
