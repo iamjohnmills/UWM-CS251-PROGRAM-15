@@ -155,11 +155,4 @@ Your task is to write the following files: src/edu/uwm/cs251/Rational.java
 Please turn in your classes on Canvas as you usually do in CompSci 251. In CompSci 351, you turn in your projects on GitHub, but that requires the graders keeping a mapping between your UWM identity and your GitHub identity. This is tedious to do for a large class and is not worth it for a single assignment.
 
 ### 6. Objectives
-In doing this homework, it is intended that the student will learn
-• to implement characteristically immutable classes,
-• to implement from specification rather than from directions,
-• to use standard exceptions to signal client errors,
-• to write documentation comments,
-• to validate code using unit tests,
-• to write code using a class’ public methods, and
-• to use GitHub.
+In doing this homework, it is intended that the student will learn to implement characteristically immutable classes, to implement from specification rather than from directions, to use standard exceptions to signal client errors, to write documentation comments, to validate code using unit tests, to write code using a class’ public methods, and to use GitHub.
