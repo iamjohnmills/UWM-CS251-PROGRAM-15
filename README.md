@@ -52,7 +52,7 @@ Return the product of this and the argument rational numbers. This will throw an
 Return the multiplicative inverse of this rational n/m. This operation will throw an ArithmeticException if the inverse cannot be represented, for example if this rational is zero. **This operation can be used to implement division.**
 
 **Constants**\
-It also provides the following named constants (“public static final”):
+It also provides the following named constants (“public static final”):\
 ZERO: The number zero.\
 ONE: The number one.\
 HALF: The number one-half (1/2).\
