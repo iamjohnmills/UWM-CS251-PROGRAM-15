@@ -163,4 +163,3 @@ In doing this homework, it is intended that the student will learn
 • to validate code using unit tests,
 • to write code using a class’ public methods, and
 • to use GitHub.
-```
