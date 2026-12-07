@@ -14,7 +14,16 @@ View the [source repo](https://github.com/UWM-COMPSCI-251/fa26-start-homework15)
 
 In this assignment, you will implement a class to represent “rational” numbers, those that can be represented as a fraction of two integers. You will then write a fraction calculator using this class. This assignment has much the flavor that assignments in CompSci 351 will have.
 
-### 1. The Rational class
+Your task is to write the following files:\
+**src/edu/uwm/cs251/Rational.java**\
+**src/FracCalc.java**
+
+Please turn in your classes on Canvas as you usually do in CompSci 251. In CompSci 351, you turn in your projects on GitHub, but that requires the graders keeping a mapping between your UWM identity and your GitHub identity. This is tedious to do for a large class and is not worth it for a single assignment.
+
+### Objectives
+In doing this homework, it is intended that the student will learn to implement characteristically immutable classes, to implement from specification rather than from directions, to use standard exceptions to signal client errors, to write documentation comments, to validate code using unit tests, to write code using a class’ public methods, and to use GitHub.
+
+### The Rational class
 The rational class is an “immutable” class representing a fixed value. If you want a different value, you need a new instance. A rational number is represented by two ints in reduced form (no common divisors other than 1). The class has two fields which are private and final (hence the class is immutable). The class supports the following operations:
 
 **Rational(int)**\
@@ -62,7 +71,7 @@ TWO: The number two.
 
 The declarations should all be public and documented with “element comments” (Eclipse can generate the form of these).
 
-### 1.1 Representation limitations
+### Representation limitations
 You will notice that many of the operations can fail due to a result not being able to be represented. For example, if we try to add
 
 ```sh
@@ -75,7 +84,7 @@ The result cannot be represented by Rational because the numbers are too big. Th
 
 For these reasons, if an operation cannot compute the result correctly it throws an instance of ArithmeticException to indicate that the operation could not be completed.
 
-### 1.2 The private constructor
+### The private constructor
 It can be hard to determine whether an operation can succeed without trying to do it. For example an addition similar to that above can be done:
 
 ```sh
@@ -106,23 +115,7 @@ As it happens, the intermediate results (e.g., ad+bc) will always fit in the ran
 
 For this reason, the Rational class defines a private constructor that takes two long values, and all operations that need to check a result use this constructor with precisely computed arguments. This constructor will then convert the fraction into lowest terms and then see if the results will fit into Java ints. All this is done inside this single constructor so that the rest of the class can delegate all these checks to one place.
 
-### Required Coding Conventions
-In the code that you write for this course, you must follow some guidelines:
-
-**Documentation Comments:** Classes and public methods must have appropriate “Java-doc” comments. As an exception, methods annotated @Override need not have documentation comments. Documentation comments should describe the operation, and include @param describing each parameter, @return for the return value and @exception for any exception not implied by other comments. E.g., if a @param says that it “must not be null” then there’s no need to document that a null pointer exception could result if the argument is null.
-
-**Private Fields:** Fields should be private. As an exception, constants (static final immutable fields) need not be private.
-
-**Naming Conventions:** Methods should start with lowercase characters and use “camelCase” to handle multiple words.
-
-**Override Conventions:** Methods that override those in a super class (for example, toString() and clone()) should be annotated @Override.
-
-**Formatting Conventions:** Code should be appropriately indented with tabs and/or spaces.
-
-### 3. Test Programs
-We provide a JUnit test suite TestRational.java. Do not modify it. Ensure that your project passes all tests. We sometime grade tests according to the first failure; thus it is in your interest to work on the tests in the order given. The tests are given boring names (e.g., test43) so that there is a well-defined order.
-
-### 4. Fraction Calculator
+### Fraction Calculator
 The fraction calculator is a program that interacts with the user and uses the Rational class to do the work. It should work as follows:
 ```sh
 Type a fraction an operation (e.g. ’+’) and another fraction:
@@ -139,20 +132,27 @@ Type a fraction an operation (e.g. ’+’) and another fraction:
 result is 15/512
 Type a fraction an operation (e.g. ’+’) and another fraction:
 ```
-
 (The second, fifth, eights and eleventh lines are the user input.)
 
 You code should create a Scanner (or a similar class) and read each part as a “token.” You do not need to support the user leaving out spaces (e.g., 1/2+1/2).
 
 Your code should use the existing public methods of Rational. You should not create any new methods or expose any private fields. You will need to figure out how to implement subtraction and division with two method calls each, since Rational doesn’t provide sub or div.
 
-### 5. Files
+### Required Coding Conventions
+In the code that you write for this course, you must follow some guidelines:
+
+**Documentation Comments:** Classes and public methods must have appropriate “Java-doc” comments. As an exception, methods annotated @Override need not have documentation comments. Documentation comments should describe the operation, and include @param describing each parameter, @return for the return value and @exception for any exception not implied by other comments. E.g., if a @param says that it “must not be null” then there’s no need to document that a null pointer exception could result if the argument is null.
+
+**Private Fields:** Fields should be private. As an exception, constants (static final immutable fields) need not be private.
+
+**Naming Conventions:** Methods should start with lowercase characters and use “camelCase” to handle multiple words.
+
+**Override Conventions:** Methods that override those in a super class (for example, toString() and clone()) should be annotated @Override.
+
+**Formatting Conventions:** Code should be appropriately indented with tabs and/or spaces.
+
+### Test Programs
+We provide a JUnit test suite TestRational.java. Do not modify it. Ensure that your project passes all tests. We sometime grade tests according to the first failure; thus it is in your interest to work on the tests in the order given. The tests are given boring names (e.g., test43) so that there is a well-defined order.
+
+### Files
 We use “git” to access programs. Follow the instructions given in the lab to clone your homework repository onto your own or lab computer. It is very much in your interest to push changes back (commit is insufficient) after every session of work so that you have a backup of your program.
-
-Your task is to write the following files: src/edu/uwm/cs251/Rational.java
-
-**src/FracCalc.java**\
-Please turn in your classes on Canvas as you usually do in CompSci 251. In CompSci 351, you turn in your projects on GitHub, but that requires the graders keeping a mapping between your UWM identity and your GitHub identity. This is tedious to do for a large class and is not worth it for a single assignment.
-
-### 6. Objectives
-In doing this homework, it is intended that the student will learn to implement characteristically immutable classes, to implement from specification rather than from directions, to use standard exceptions to signal client errors, to write documentation comments, to validate code using unit tests, to write code using a class’ public methods, and to use GitHub.
