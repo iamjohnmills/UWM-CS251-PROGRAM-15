@@ -121,9 +121,6 @@ public final class Rational implements Comparable<Rational> {
   public Rational add(Rational r) {
     long m = (long) this.num * r.den + (long) r.num * this.den; // Compute addition
     long n = (long) this.den * r.den;
-    long divisor = gcd(Math.abs(m), Math.abs(n)); // Get greatest common divisor
-    m /= divisor; // Reduce to lowest terms
-    n /= divisor;
     return new Rational(m,n);
   }
 
