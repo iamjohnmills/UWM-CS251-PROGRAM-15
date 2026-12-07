@@ -49,74 +49,42 @@ public final class Rational implements Comparable<Rational> {
    * @exception ArithmeticException if m/n cannot be represented as a ration of two ints,
    */
   private Rational (long m, long n) {
-    try {
-      // 1. CHECK FOR ZERO DENOMINATOR (Error check)
-      //   IF n == 0 THEN
-      //       THROW ArithmeticException (or IllegalArgumentException, e.g., "Denominator cannot be zero")
-      // if( (int) m <= Integer.MIN_VALUE  || (int) n <= Integer.MIN_VALUE ) throw new ArithmeticException("Rational overflow");
+    // 1. CHECK FOR ZERO DENOMINATOR (Error check)
+    //   IF n == 0 THEN
+    //       THROW ArithmeticException (or IllegalArgumentException, e.g., "Denominator cannot be zero")
 
-      if ((int) m > Integer.MAX_VALUE || (int) n > Integer.MAX_VALUE) throw new ArithmeticException("Rational overflow");
+    if(n == 0) throw new ArithmeticException("Denominator cannot be zero");
 
-      if(n == 0) throw new ArithmeticException("Denominator cannot be zero");
+    if (m == Long.MIN_VALUE || n == Long.MIN_VALUE) throw new ArithmeticException("Overflow: Long.MIN_VALUE cannot be negated");
 
-
-      // 2. NORMALIZE THE SIGN (n cannot be negative)
-      //   IF n < 0 THEN
-      //       m = -m
-      //       n = -n
-      long m_abs = Math.abs(m);
-      long n_abs = Math.abs(n);
-      // m = Math.abs(m);
-      // n = Math.abs(n);
-
-      if(m_abs == 0) {
-        // 3. HANDLE ZERO NUMERATOR (Canonical representation of 0 is 0/1)
-        //   IF m == 0 THEN
-        //       n = 1
-        //       // (Skip step 4, or let GCD handle it if your GCD returns |n|)
-        n = 1;
-      } else {
-        // 4. REDUCE TO LOWEST TERMS (Canonicalization)
-        //   // Use Euclidean algorithm on positive magnitudes of m and n
-        //   divisor = gcd(abs(m), n)
-        //   m = m / divisor
-        //   n = n / divisor
-
-        // TODO: determine what sign and where to place
-        long divisor = gcd(m_abs, n_abs);
-
-        m = (int) (m / divisor);
-        n = (int) (n / divisor);
-
-        boolean m_not_min = m != Integer.MIN_VALUE;
-        boolean n_not_min = n != Integer.MIN_VALUE;
-
-        if(m_not_min && n_not_min && m > 0 && n < 0){
-          m = m * -1;
-          n = n * -1;
-        } else if(m_not_min && n_not_min && m < 0 && n < 0){
-          m = m * -1;
-          n = n * -1;
-        }
-
-        // if(n == Integer.MIN_VALUE) throw new ArithmeticException("Denominator cannot be zero");
-
-
-        // boolean negate_signs = n_not_min && m_not_min && m < 0 && n < 0;
-
-        // r = new Rational(1,-1);
-        // assertEquals("-1/1", r.toString());
-
-        // m = (int) (m_abs / divisor) * (invert_signs ? -1 : 1);
-        // n = (int) (n_abs / divisor) * (invert_signs ? -1 : 1);
-
-      }
-
-    } catch (ArithmeticException e) {
-      System.out.println("Error: " + e.getMessage());
-    } catch (Exception e) {
-      System.out.println("Error: " + e.getMessage());
+    // 2. NORMALIZE THE SIGN (n cannot be negative)
+    //   IF n < 0 THEN
+    //       m = -m
+    //       n = -n
+    if (n < 0) {
+        m = -m;
+        n = -n;
     }
+
+    // 3. HANDLE ZERO NUMERATOR (Canonical representation of 0 is 0/1)
+    //   IF m == 0 THEN
+    //       n = 1
+    //       // (Skip step 4, or let GCD handle it if your GCD returns |n|)
+    if (m == 0) {
+      this.num = 0;
+      this.den = 1;
+      return;
+    }
+
+    // 4. REDUCE TO LOWEST TERMS (Canonicalization)
+    //   // Use Euclidean algorithm on positive magnitudes of m and n
+    //   divisor = gcd(abs(m), n)
+    //   m = m / divisor
+    //   n = n / divisor
+    long divisor = gcd(Math.abs(m), n); // n is already guaranteed positive
+    m /= divisor;
+    n /= divisor;
+
     // Leave these last lines in place:
     num = Math.toIntExact(m); // will throw ArithmeticException if out of range
     den = Math.toIntExact(n);
