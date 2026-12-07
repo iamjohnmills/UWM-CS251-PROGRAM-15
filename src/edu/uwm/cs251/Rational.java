@@ -1,9 +1,8 @@
 package edu.uwm.cs251;
 
 /**
- * An immutable class representing rational numbers.
- * It can only represent rationals in which both the
- * numerator and denominator are 32 bit integers,
+ * An immutable class representing rational numbers. It can only represent
+ * rationals in which both the numerator and denominator are 32 bit integers,
  * and the denominator positive.
  */
 public final class Rational implements Comparable<Rational> {
@@ -13,7 +12,6 @@ public final class Rational implements Comparable<Rational> {
   public static final Rational TWO = new Rational(2,1);
   public static final Rational HALF = new Rational(1,2);
 
-  // Data Structure invariant:
   // den: Denominator must be positive and if numerator is 0, must be 1.
   // num: If numerator is not 0 than the gcd of the two must be 1.
   private final int den, num;
