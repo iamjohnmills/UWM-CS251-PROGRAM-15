@@ -1,10 +1,10 @@
 # Rational Numbers in Java
-Creates valid rational numbers as fractions with functionality to add, subtract, multiply, and divide. Includes class (with utility methods), driver, and tests.
+A program that creates valid rational numbers as fractions with functionality to add, subtract, multiply, and divide. Includes class (with utility methods), driver, and tests.
 
 AUTHOR: John Mills\
 COURSE: COMPSCI 251, FALL 2026\
 NAME: Program 15\
-DUE: TUE-DEC-15\
+DUE: TUE-DEC-15
 
 View the [source repo](https://github.com/UWM-COMPSCI-251/fa26-start-homework15) or [all other forks](https://github.com/UWM-COMPSCI-251/fa26-start-homework15/forks?include=active%2Carchived%2Cinactive%2Cnetwork&page=1&period=2y&sort_by=stargazer_counts)
 
