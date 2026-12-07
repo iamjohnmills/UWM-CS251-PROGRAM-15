@@ -6,6 +6,8 @@ NAME: Program 15\
 DUE: TUE-DEC-15\
 DESCRIPTION: A rational number fraction calculator in Java
 
+View the [source repo](https://github.com/UWM-COMPSCI-251/fa26-start-homework15) or [all other forks](https://github.com/UWM-COMPSCI-251/fa26-start-homework15/forks?include=active%2Carchived%2Cinactive%2Cnetwork&page=1&period=2y&sort_by=stargazer_counts)
+
 ---
 
 ## Instructions
@@ -162,33 +164,3 @@ In doing this homework, it is intended that the student will learn
 • to write code using a class’ public methods, and
 • to use GitHub.
 ```
-
-**From Original Source Repo**
-
-```markdown
-# CompSci 251 / CompSt 750 Homework Assignment 15
-
-This is a homework assignment at University of Wisconsin-Milwaukee.
-
-## Contents
-
-The repository is set up to run with Eclipse.
-You are on your own if you wish to use a different ADT.
-
-### Rational.java
-
-This file in the package `edu.uwm.cs251` is the one you should edit.
-
-### TestRational.java
-
-This is a test file.  It is run using Junit and requires the JAR file foir ``locked tests''.  Do not change this file.
-
-## Submitting
-
-In CompSci 351, you will submit homework by pushing to Github.
-We recommend that you push to github frequently
-as a backup.  But submission for this assignment is using Canvas
-as for all other homework assignments: copy the entire contents
-of the `Rational.java` file and paste into Canvas.
-```
-
