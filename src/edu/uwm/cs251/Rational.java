@@ -14,9 +14,8 @@ public final class Rational implements Comparable<Rational> {
   public static final Rational HALF = new Rational(1,2);
 
   // Data Structure invariant:
-  // den must be positive and if num is zero, must be 1.
-  // If num is not zero than the gcd of the two
-  // must be one.
+  // den: Denominator must be positive and if numerator is 0, must be 1.
+  // num: If numerator is not 0 than the gcd of the two must be 1.
   private final int den, num;
 
   /**
@@ -24,8 +23,6 @@ public final class Rational implements Comparable<Rational> {
    * @param n integer value
    */
   public Rational(int n) {
-    // this.num = n;
-    // this.den = 1;
     this(n,1);
   }
 
@@ -38,7 +35,7 @@ public final class Rational implements Comparable<Rational> {
    * n is Integer.MIN_VALUE.
    */
   public Rational(int m, int n) {
-    this((long)m, (long)n); // let the private constructor handle all the work.
+    this((long)m, (long)n);
   }
 
   /**
@@ -49,54 +46,27 @@ public final class Rational implements Comparable<Rational> {
    * @exception ArithmeticException if m/n cannot be represented as a ration of two ints,
    */
   private Rational (long m, long n) {
-    // 1. CHECK FOR ZERO DENOMINATOR (Error check)
-    //   IF n == 0 THEN
-    //       THROW ArithmeticException (or IllegalArgumentException, e.g., "Denominator cannot be zero")
-
-    if(n == 0) throw new ArithmeticException("Denominator cannot be zero");
-
-    if (m == Long.MIN_VALUE || n == Long.MIN_VALUE) throw new ArithmeticException("Overflow: Long.MIN_VALUE cannot be negated");
-
-    // 2. NORMALIZE THE SIGN (n cannot be negative)
-    //   IF n < 0 THEN
-    //       m = -m
-    //       n = -n
-    if (n < 0) {
-        m = -m;
-        n = -n;
-    }
-
-    // 3. HANDLE ZERO NUMERATOR (Canonical representation of 0 is 0/1)
-    //   IF m == 0 THEN
-    //       n = 1
-    //       // (Skip step 4, or let GCD handle it if your GCD returns |n|)
-    if (m == 0) {
+    if(n == 0) { // Cannot divide by zero
+      throw new ArithmeticException("Denominator cannot be zero");
+    } else if (m == 0) { // A zero numerator will always be 0/1
       this.num = 0;
       this.den = 1;
       return;
+    } else if (n < 0) { // Normalize sign so n not negative
+      m = -m;
+      n = -n;
     }
-
-    // 4. REDUCE TO LOWEST TERMS (Canonicalization)
-    //   // Use Euclidean algorithm on positive magnitudes of m and n
-    //   divisor = gcd(abs(m), n)
-    //   m = m / divisor
-    //   n = n / divisor
-    long divisor = gcd(Math.abs(m), n); // n is already guaranteed positive
-    m /= divisor;
+    long divisor = gcd(Math.abs(m), n); // Get greatest common divisor
+    m /= divisor; // Reduce values to lowest terms
     n /= divisor;
-
-    // Leave these last lines in place:
-    num = Math.toIntExact(m); // will throw ArithmeticException if out of range
+    num = Math.toIntExact(m);
     den = Math.toIntExact(n);
   }
 
   /**
-   * Return the (positive) greatest common divisor
-   * of two non-negative integers.
-   * If one (or both) are 0, return the largest of the absolute
-   * values of the two numbers.
-   * In other words, return the largest positive number n
-   * such that n divides both a and b.
+   * Return the (positive) greatest common divisor of two non-negative integers.
+   * If one (or both) are 0, return the largest of the absolute values of the two numbers.
+   * In other words, return the largest positive number n such that n divides both a and b.
    * For example the GCD of -12 and 18 is 6.
    * As a special case: the gcd of Long.MIN_VALUE and itself, is itself.
    * @param a first number
@@ -140,9 +110,6 @@ public final class Rational implements Comparable<Rational> {
    * @return the closest double approximation
    */
   public double asDouble() {
-    // 1. CAST AND DIVIDE
-    //   Cast at least one operand to double so Java performs floating-point division instead of truncating integer division
-    //   RETURN (double) num / den
     return (double) this.num / this.den;
   }
 
@@ -153,110 +120,56 @@ public final class Rational implements Comparable<Rational> {
    * @exception ArithmeticException if the resulting rational cannot be
    * represented as m/n where both m and n are ints and n is positive.
    */
-  public Rational add(Rational r) { // TODO
-    // 1. COMPUTE NUMERATOR AND DENOMINATOR AS LONG
-    //    m = (long) this.num * r.den + (long) r.num * this.den
-    //    n = (long) this.den * r.den
-    // if (this.num >= Integer.MAX_VALUE || this.den >= Integer.MAX_VALUE) {
-    //   throw new ArithmeticException("Rational overflow during addition");
-    // }
-
-    // if( (long) this.num * r.den > Integer.MAX_VALUE )
-    //   throw new ArithmeticException("Rational overflow during addition");
-    long m = (long) this.num * r.den + (long) r.num * this.den;
+  public Rational add(Rational r) {
+    long m = (long) this.num * r.den + (long) r.num * this.den; // Compute addition
     long n = (long) this.den * r.den;
-
-    // 2. You pass those exact m and n variables into gcd() to get the divisor:
-    long divisor = gcd(Math.abs(m), Math.abs(n));
-
-    // 3. You divide m and n by that divisor to reduce them:
-    m /= divisor;
+    long divisor = gcd(Math.abs(m), Math.abs(n)); // Get greatest common divisor
+    m /= divisor; // Reduce to lowest terms
     n /= divisor;
-
-    // if (this.num > Integer.MAX_VALUE || this.num < Integer.MIN_VALUE ||
-    //     this.den > Integer.MAX_VALUE || this.den < Integer.MIN_VALUE) {
-    //     throw new ArithmeticException("Rational overflow during addition");
-    // }
-
-    // boolean overflow = m > Integer.MAX_VALUE || n > Integer.MAX_VALUE;
-    // if (overflow) {
-    //   throw new ArithmeticException("Rational overflow during addition");
-    // }
-
-    // 2. CONSTRUCT AND RETURN CANONICAL RATIONAL
-    //    RETURN new Rational(m, n)
-    // 4. Now you can safely return the reduced Rational (or check Math.toIntExact):
-    return new Rational(Math.toIntExact(m), Math.toIntExact(n));
+    return new Rational(m,n);
   }
 
-  /** TODO
-   * Write this documentation comment
+  /**
+   * Return the negative of the current instance.
+   * @return rational that is this negated.
    * */
   public Rational neg() { // TODO
     // 1. NEGATE NUMERATOR AS LONG
     //   // Casting to long prevents overflow if this.num == Integer.MIN_VALUE
-    //   m = -(long) this.num
     long m = -(long) this.num;
-
-    // 2. CONSTRUCT AND RETURN CANONICAL RATIONAL
-    //   RETURN new Rational(m, this.den)
     return new Rational(m, this.den);
   }
 
-  /** TODO:
-   * Write this documentation comment */
+  /**
+   * Return the product of this and another Rational number
+   * @return rational that is the product of this and r.
+  * */
   public Rational mul(Rational r) { // TODO
-    // 1. MULTIPLY NUMERATORS AND DENOMINATORS AS LONG
-    //    m = (long) this.num * r.num
-    //    n = (long) this.den * r.den
-    long m = (long) this.num * r.num;
+    long m = (long) this.num * r.num; // Compute products
     long n = (long) this.den * r.den;
-
-    // 2. CONSTRUCT AND RETURN CANONICAL RATIONAL
-    //    RETURN new Rational(m, n)
     return new Rational(m,n);
   }
 
-  /** TODO:
-   * Write this documentation comment */
+  /**
+   * Returns the inverse of the current instance.
+   * @return rational that is this inverted.
+   * */
   public Rational inv() {
-    // 1. SWAP NUMERATOR AND DENOMINATOR
-    // If this.num is 0, the constructor's n == 0 check will throw ArithmeticException
-    // If this.num is negative, the constructor will normalize the sign automatically
-    //    RETURN new Rational(this.den, this.num)
-    return new Rational(this.den,this.num);
+    return new Rational(this.den,this.num); // Swap numerator and denominator
   }
 
   @Override
   public boolean equals(Object x) { // TODO
-    // 1. CHECK REFERENCE IDENTITY (Fast path)
-    //   IF this == x THEN
-    //       RETURN true
     if(this == x) return true;
-    // 2. CHECK TYPE AND NULL
-    //   // instanceof returns false if x is null or not a Rational
-    //   IF NOT (x instanceof Rational) THEN
-    //       RETURN false
     if(x == null || !(x instanceof Rational)) return false;
-
-    // 3. CAST AND COMPARE FIELDS
-    //   other = (Rational) x
-    //   RETURN this.num == other.num AND this.den == other.den
     Rational rx = (Rational) x;
-    // System.out.println(this.num + " " + rx.num + " " + this.den + " " + rx.den);
     return this.num == rx.num && this.den == rx.den;
   }
 
   @Override
-  public int compareTo(Rational r) { // TODO: Not sure what this does
-    // 1. CROSS-MULTIPLY USING 64-BIT LONG ARITHMETIC
-    // Since both denominators (this.den and r.den) are strictly positive,
-    // multiplying both sides by (this.den * r.den) preserves the inequality direction.
-    long left  = (long) this.num * r.den;
+  public int compareTo(Rational r) {
+    long left  = (long) this.num * r.den; // Cross-multiply to compare (-1, 0, OR 1)
     long right = (long) r.num * this.den;
-
-    // 2. COMPARE AND RETURN (-1, 0, OR 1)
-    //   RETURN Long.compare(left, right)
     return Long.compare(left, right);
   }
 
