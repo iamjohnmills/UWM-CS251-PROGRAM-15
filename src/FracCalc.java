@@ -15,7 +15,6 @@ public class FracCalc {
       System.out.println(Rational.TWO);
       System.out.println(Rational.HALF);
 
-
       while (true) {
         System.out.println("Type a fraction an operation (e.g. '+') and another fraction: ");
         scanner.nextInt();
