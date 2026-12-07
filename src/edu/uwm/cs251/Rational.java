@@ -133,10 +133,8 @@ public final class Rational implements Comparable<Rational> {
    * Return the negative of the current instance.
    * @return rational that is this negated.
    * */
-  public Rational neg() { // TODO
-    // 1. NEGATE NUMERATOR AS LONG
-    //   // Casting to long prevents overflow if this.num == Integer.MIN_VALUE
-    long m = -(long) this.num;
+  public Rational neg() {
+    long m = -(long) this.num; // Negate as long to prevent overflow as int
     return new Rational(m, this.den);
   }
 
@@ -144,7 +142,7 @@ public final class Rational implements Comparable<Rational> {
    * Return the product of this and another Rational number
    * @return rational that is the product of this and r.
   * */
-  public Rational mul(Rational r) { // TODO
+  public Rational mul(Rational r) {
     long m = (long) this.num * r.num; // Compute products
     long n = (long) this.den * r.den;
     return new Rational(m,n);
@@ -159,7 +157,7 @@ public final class Rational implements Comparable<Rational> {
   }
 
   @Override
-  public boolean equals(Object x) { // TODO
+  public boolean equals(Object x) {
     if(this == x) return true;
     if(x == null || !(x instanceof Rational)) return false;
     Rational rx = (Rational) x;
