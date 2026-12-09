@@ -14,10 +14,8 @@ public class FracCalc {
           Rational total = new Rational(0);
           for(int i = 0; i<parts.length; i++){
             if(parts[i].equals("+") || parts[i].equals("-") || parts[i].equals("*") || parts[i].equals("/")) {
-              String[] r1_parts = parts[i-1].split("/");
-              String[] r2_parts = parts[i+1].split("/");
-              Rational r1 = !total.equals(Rational.ZERO) ? total : new Rational(Integer.parseInt(r1_parts[0]), Integer.parseInt(r1_parts[1]));
-              Rational r2 = new Rational(Integer.parseInt(r2_parts[0]), Integer.parseInt(r2_parts[1]));
+              Rational r1 = !total.equals(Rational.ZERO) ? total : Rational.fromString(parts[i-1]);
+              Rational r2 = Rational.fromString(parts[i+1]);
               if(parts[i].equals("+")) total = r1.add(r2);
               else if(parts[i].equals("-")) total = r1.add(r2.neg());
               else if(parts[i].equals("*")) total = r1.mul(r2);
