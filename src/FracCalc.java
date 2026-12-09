@@ -10,6 +10,7 @@ public class FracCalc {
         try{
           System.out.println("Type a fraction an operation (e.g. '+') and another fraction: ");
           String input = scanner.nextLine();
+          if(input.isEmpty()) continue;
           String[] parts = input.split(" ");
           Rational total = new Rational(0);
           for(int i = 0; i<parts.length; i++){
